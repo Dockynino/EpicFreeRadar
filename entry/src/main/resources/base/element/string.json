@@ -1,0 +1,10 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "E宝限免助手 · 免费游戏发现与领取记录模块" },
+    { "name": "EntryAbility_desc", "value": "E宝限免助手入口" },
+    { "name": "EntryAbility_label", "value": "E宝限免助手" },
+    { "name": "permission_internet", "value": "用于获取公开的游戏促销信息" },
+    { "name": "permission_reminder", "value": "用于在免费游戏更新时发送提醒" },
+    { "name": "permission_calendar", "value": "用于创建限免提醒日程，到期时由系统日历提醒" }
+  ]
+}

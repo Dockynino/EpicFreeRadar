@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E宝限免助手 · UI 预览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: #080B10; color: #FFFFFF; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+  .layout { display: flex; gap: 36px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+  .intro { max-width: 340px; padding-top: 24px; }
+  .intro h1 { font-size: 26px; font-weight: 700; line-height: 1.35; }
+  .intro .badge { display: inline-block; margin-top: 14px; font-size: 12px; color: #1ED760; background: #173A2A; padding: 5px 12px; border-radius: 20px; }
+  .intro p { font-size: 14px; color: #B6C0CC; line-height: 1.8; margin-top: 18px; }
+  .intro ul { margin-top: 14px; padding-left: 18px; font-size: 13px; color: #B6C0CC; line-height: 2; }
+  .intro .note { margin-top: 20px; font-size: 12px; color: #FFB347; background: #3A2C1A; border-radius: 10px; padding: 12px 14px; line-height: 1.7; }
+  .intro .ok { margin-top: 14px; font-size: 12px; color: #1ED760; background: #173A2A; border-radius: 10px; padding: 12px 14px; line-height: 1.7; }
+  .phone { width: 390px; height: 780px; background: #0B0E13; border-radius: 40px; border: 8px solid #1c1c1e; overflow: hidden; position: relative; box-shadow: 0 22px 60px rgba(0,0,0,.22); display: flex; flex-direction: column; }
+  .statusbar { height: 34px; flex: 0 0 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 12px; background: #14352A; color: #FFFFFF; }
+  .statusbar .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 130px; height: 22px; background: #1c1c1e; border-radius: 0 0 16px 16px; }
+  .page { flex: 1; overflow-y: auto; background: #0B0E13; padding-bottom: 8px; }
+  .page::-webkit-scrollbar { width: 0; }
+  .hidden { display: none; }
+  .header { padding: 20px 20px 16px; display: flex; align-items: flex-start; flex-direction: column; background: linear-gradient(180deg,#184634 0%,#101B20 60%,#0B0E13 100%); position: relative; }
+  .header h2 { font-size: 28px; font-weight: 800; color: #FFFFFF; }
+  .header .sub { font-size: 12px; color: #B6C0CC; margin-top: 3px; }
+  .header .spacer { display: none; }
+  .refresh { position: absolute; right: 20px; top: 22px; width: 38px; height: 38px; border-radius: 19px; background: rgba(255,255,255,.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; }
+  .hint-bar { margin: 0 16px 10px; background: #3A2C1A; border-radius: 8px; padding: 11px 12px; display: flex; align-items: center; cursor: pointer; }
+  .hint-bar .mark { font-size: 18px; color: #FFB347; margin-right: 8px; }
+  .hint-bar .h1 { font-size: 12px; font-weight: 700; color: #FFB347; }
+  .hint-bar .h2 { font-size: 11px; color: #B6C0CC; margin-top: 2px; }
+  .hint-bar .close { font-size: 14px; color: #FFB347; margin-left: auto; }
+  .notice { margin: 0 16px 6px; background: #151B23; color: #7E8B9B; border: 1px solid #2A3442; font-size: 11px; line-height: 1.6; padding: 11px 12px; border-radius: 10px; }
+  .section-title { font-size: 20px; font-weight: 800; color: #FFFFFF; margin: 20px 16px 4px; }
+  .section-title.urgent { color: #FF6B6B; }
+  .section-hint { font-size: 11px; color: #D8A0A0; margin: 0 16px 10px; }
+  .fold { display: flex; align-items: center; justify-content: space-between; font-size: 20px; font-weight: 800; color: #FFFFFF; margin: 20px 16px 10px; cursor: pointer; }
+  .fold .arrow { font-size: 14px; color: #7E8B9B; }
+  .card { margin: 0 16px 12px; background: #151B23; border: 1px solid #2A3442; border-radius: 16px; overflow: hidden; }
+  .card.limited { background: #151B23; border: 1px solid #5C3A23; }
+  .cover { height: 168px; position: relative; background: #202C3C; border: 0.5px solid #3B4B60; overflow: hidden; }
+  .cover .cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .cover .art { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.9); font-size: 13px; letter-spacing: 1px; }
+  .tag { position: absolute; left: 12px; top: 12px; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 14px; }
+  .tag.free { background: #173A2A; color: #1ED760; }
+  .tag.soon { background: #1A2B3E; color: #66B2FF; }
+  .tag.daily { background: #3A2C1A; color: #FFB347; }
+  .tag.ending { background: #3C2026; color: #FF6B6B; }
+  .card-body { padding: 14px 14px 16px; text-align: left; }
+  .card-title { font-size: 18px; font-weight: 800; color: #FFFFFF; line-height: 1.35; }
+  .card-meta { font-size: 13px; color: #B6C0CC; margin-top: 8px; }
+  .card-window { font-size: 12px; margin-top: 3px; color: #7E8B9B; }
+  .card-window.hot { color: #FFB347; }
+  .card-tip { font-size: 11px; color: #7E8B9B; margin-top: 6px; }
+  .card-actions { display: flex; gap: 10px; margin-top: 14px; }
+  .btn { height: 40px; border-radius: 20px; font-size: 13px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .btn.primary { background: #1ED760; color: #0B0E13; font-weight: 700; flex: 1; }
+  .btn.secondary { background: #273140; color: #FFFFFF; padding: 0 16px; }
+  .btn.done { background: #173A2A; color: #1ED760; }
+  .footnote { font-size: 11px; color: #7E8B9B; text-align: center; margin: 18px 0 24px; }
+  .stats { display: flex; flex-wrap: wrap; margin: 0 16px 4px; }
+  .chip { font-size: 11px; padding: 5px 10px; border-radius: 12px; margin: 0 8px 6px 0; }
+  .builtin-note { font-size: 11px; color: #C792EA; margin: 0 16px 8px; }
+  .filters { display: flex; flex-wrap: wrap; margin: 0 16px 8px; }
+  .fchip { font-size: 12px; color: #B6C0CC; background: #273140; padding: 7px 14px; border-radius: 16px; margin: 0 8px 8px 0; cursor: pointer; }
+  .fchip.on { background: #1ED760; color: #0B0E13; font-weight: 700; }
+  .legend { font-size: 11px; color: #7E8B9B; margin: 0 16px 12px; line-height: 1.6; }
+  .day { font-size: 13px; color: #B6C0CC; font-weight: 700; margin: 14px 16px 8px; }
+  .tlrow { display: flex; align-items: flex-start; margin: 0 16px 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 5px; border: 2px solid; flex: 0 0 10px; margin: 8px 10px 0 0; }
+  .tlcard { flex: 1; min-width: 0; border-radius: 14px; padding: 12px; border: 0.5px solid #2A3442; background: #151B23; }
+  .tlhead { display: flex; align-items: flex-start; }
+  .tlname { font-size: 15px; font-weight: 800; color: #FFFFFF; flex: 1; min-width: 0; }
+  .tlstatus { font-size: 10px; padding: 3px 8px; border-radius: 10px; margin-left: 8px; white-space: nowrap; }
+  .origins { margin-top: 6px; display: flex; align-items: center; }
+  .otag { font-size: 10px; padding: 2px 7px; border-radius: 4px; border: 1px solid; }
+  .otag.builtin { color: #C792EA; background: #2E243B; border-color: transparent; }
+  .otag.observed { color: #1ED760; background: #173A2A; border-color: transparent; }
+  .otag.manual { color: #B6C0CC; background: #273140; border-color: transparent; }
+  .limited-mark { font-size: 10px; color: #FF6B6B; margin-left: 6px; }
+  .tlimg { position: relative; width: 100%; height: 96px; border-radius: 10px; margin-top: 8px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 12px; font-weight: 700; background: #202C3C; border: 0.5px solid #3B4B60; overflow: hidden; }
+  .tlimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .tlwin { font-size: 11px; color: #B6C0CC; margin-top: 8px; }
+  .tldetail { font-size: 11px; color: #7E8B9B; margin-top: 2px; }
+  .tlact { margin-top: 8px; display: flex; }
+  .tlact button { font-size: 11px; font-weight: 700; height: 30px; padding: 0 14px; border: none; border-radius: 15px; background: #1ED760; color: #0B0E13; cursor: pointer; }
+  .tldel { font-size: 14px; color: #7E8B9B; cursor: pointer; margin-left: auto; }
+  .set-title { font-size: 18px; font-weight: 800; color: #FFFFFF; margin: 16px 16px 0; }
+  .set-title span { display: block; font-size: 11px; font-weight: 400; color: #7E8B9B; margin-top: 3px; }
+  .opt { display: flex; align-items: center; background: #151B23; border: 0.5px solid #2A3442; border-radius: 12px; padding: 11px 14px; margin: 6px 16px 0; cursor: pointer; }
+  .opt.sel { background: #1D2530; border-left: 3px solid #1ED760; }
+  .opt .o1 { font-size: 14px; color: #B6C0CC; }
+  .opt.sel .o1 { font-weight: 700; color: #FFFFFF; }
+  .opt .o2 { font-size: 11px; color: #7E8B9B; margin-top: 3px; }
+  .opt .radio { font-size: 16px; color: #7E8B9B; margin-left: auto; }
+  .opt.sel .radio { color: #1ED760; }
+  .trow { display: flex; align-items: center; background: #151B23; border: 0.5px solid #2A3442; border-radius: 12px; padding: 11px 14px; margin: 6px 16px 0; }
+  .trow .o1 { font-size: 14px; color: #FFFFFF; }
+  .trow .o2 { font-size: 11px; color: #7E8B9B; margin-top: 3px; }
+  .switch { width: 44px; height: 26px; border-radius: 13px; background: #ccc; position: relative; cursor: pointer; transition: .2s; flex: 0 0 44px; margin-left: auto; }
+  .switch.on { background: #0a84ff; }
+  .switch i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: .2s; }
+  .switch.on i { left: 21px; }
+  .leads { display: flex; flex-wrap: wrap; margin: 8px 16px 0; }
+  .lchip { font-size: 12px; color: #B6C0CC; background: #273140; padding: 8px 14px; border-radius: 16px; margin: 0 8px 8px 0; cursor: pointer; }
+  .lchip.on { background: #1ED760; color: #0B0E13; font-weight: 700; }
+  .preview-card { margin: 8px 16px 0; background: #151B23; border: 0.5px solid #2A3442; border-radius: 12px; padding: 14px; }
+  .preview-card .p1 { font-size: 14px; font-weight: 800; color: #1ED760; }
+  .preview-card .p2 { font-size: 12px; color: #B6C0CC; line-height: 1.6; margin-top: 6px; }
+  .preview-card .p3 { font-size: 11px; color: #7E8B9B; margin-top: 8px; }
+  .save-btn { display: block; margin: 18px 16px 0; height: 44px; width: calc(100% - 32px); border: none; border-radius: 22px; background: #1ED760; color: #0B0E13; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .test-btn { display: block; margin: 12px 16px 0; height: 40px; width: calc(100% - 32px); border: none; border-radius: 20px; background: #273140; color: #FFFFFF; font-size: 13px; cursor: pointer; }
+  .applied { font-size: 12px; color: #1ED760; text-align: center; margin: 10px 16px 0; }
+  .clear-link { font-size: 12px; color: #7E8B9B; text-align: center; margin: 12px 16px 0; cursor: pointer; }
+  .about-sec { background: #151B23; border: 0.5px solid #2A3442; border-radius: 14px; padding: 16px; margin: 6px 16px 12px; }
+  .about-sec h3 { font-size: 15px; font-weight: 800; color: #FFFFFF; }
+  .about-sec p { font-size: 12px; color: #B6C0CC; line-height: 1.7; margin-top: 8px; }
+  .about-banner { display: flex; align-items: center; background: #3A2C1A; border-radius: 12px; padding: 16px; margin: 0 16px 16px; }
+  .about-banner .mark { font-size: 20px; color: #FFB347; margin-right: 10px; }
+  .about-banner .b1 { font-size: 14px; font-weight: 800; color: #FFB347; }
+  .about-banner .b2 { font-size: 11px; color: #B6C0CC; margin-top: 4px; }
+  .about-logo { display: flex; align-items: center; gap: 16px; background: #151B23; border: 0.5px solid #2A3442; border-radius: 16px; padding: 16px; margin: 0 16px 14px; }
+  .about-logo img { width: 78px; height: 78px; flex: 0 0 78px; border-radius: 16px; display: block; flex: 0 0 72px; background: #0e1118; }
+  .about-logo .n1 { font-size: 21px; font-weight: 800; color: #FFFFFF; }
+  .about-logo .n2 { font-size: 11px; font-weight: 700; color: #1ED760; letter-spacing: 1px; margin-top: 3px; }
+  .about-logo .n3 { font-size: 11px; color: #7E8B9B; margin-top: 6px; }
+  .about-foot, .tlfoot, .setfoot { font-size: 11px; color: #7E8B9B; text-align: center; line-height: 1.8; margin: 16px 16px 30px; }
+  .setfoot { text-align: left; }
+  .tabbar { height: 62px; flex: 0 0 62px; background: #0E1118; border-top: 1px solid #222B36; display: flex; }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: #7E8B9B; }
+  .tab.active { color: #FFFFFF; }
+  .tab .glyph { font-size: 22px; line-height: 22px; }
+  .tab span { font-size: 10px; margin-top: 3px; } .tab.active span { font-weight: 700; }
+  .toast { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.8); color: #fff; font-size: 12px; padding: 9px 16px; border-radius: 18px; opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap; }
+  .toast.show { opacity: 1; }
+
+  .header .eyebrow { font-size: 10px; font-weight: 800; color: #1ED760; letter-spacing: .5px; margin-bottom: 6px; }
+  .hero-stats { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .hero-stats .stat { font-size: 11px; color: #B6C0CC; background: rgba(255,255,255,.15); padding: 5px 10px; border-radius: 14px; }
+  .hero-stats .stat b { font-size: 13px; color: #FFFFFF; }
+  .tab.active .glyph { color: #1ED760; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="intro">
+    <h1>E宝限免助手<br>鸿蒙原生 App · UI 预览</h1>
+    <span class="badge">合规版 · 不存凭据 · 不自动下单</span>
+    <div class="ok">已用 HarmonyOS SDK（API 21）实测编译并本地签名通过。界面与真实 ArkTS 工程一致。</div>
+    <p>演示数据取自 12 月 22 日真实档期（15 天每日免费，每款仅 24 小时）；历史条目取自公开赠送日期清单。交互为演示用，真实 App 用 ArkTS / ArkUI 编写。</p>
+    <ul>
+      <li>发现页：按领取时限分级，当日限免置顶 + 实时倒计时</li>
+      <li>时间线页：安装即有的历史限免 + 已领取记录，可筛选</li>
+      <li>提醒页：方式 / 内容 / 频率 / 提前量自选，实时预览文案</li>
+      <li>关于页：轮换规则、档案来源与合规边界</li>
+    </ul>
+    <div class="note">历史限免来自公开社区赠送日期清单（josephmate/EpicFreeGamesList，与 NerdZap 交叉核对），共 805 条事实性记录；窗口时长按档期推算，属参考信息而非官方精确窗口。</div>
+  </div>
+
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><div class="notch"></div><span>●●● ▰</span></div>
+
+    <div class="page" id="page-discover">
+      <div class="header">
+        <div class="eyebrow">●  LIVE · EPIC 免费游戏</div>
+        <div><h2>E宝限免助手</h2><div class="sub">按领取时限分级 · 提醒与领取记录</div></div>
+        <div class="hero-stats"><span class="stat"><b style="color:#1ED760">1</b> 今日限免</span><span class="stat"><b>0</b> 本周免费</span><span class="stat"><b>1</b> 即将免费</span></div>
+        <div class="spacer"></div>
+        <div class="refresh" onclick="refresh()">↻</div>
+      </div>
+      <div class="hint-bar" id="inapp-hint">
+        <span class="mark">⚑</span>
+        <div style="flex:1"><div class="h1">应用内提醒</div><div class="h2" id="inapp-text">今日有 1 款 24 小时限免，错过不再补领</div></div>
+        <span class="close" onclick="hideHint()">✕</span>
+      </div>
+      <div class="notice">领取需在 Epic 官方页面完成；本 App 不保存账号密码，也不代你下单。</div>
+      <div class="section-title urgent">今日限免 · 24 小时内截止 (1)</div>
+      <div class="section-hint">节日档每日轮换，每款仅 24 小时可领，错过不再补领</div>
+      <div id="daily-list"></div>
+      <div class="section-title" style="margin-top:20px">本周免费</div>
+      <div id="free-list"></div>
+      <div class="fold" onclick="toggleFold()"><span>即将免费 (<span id="soon-count">1</span>)</span><span class="arrow" id="fold-arrow">▾</span></div>
+      <div id="soon-list"></div>
+      <div class="footnote">数据来自 Epic 公开促销接口 · 更新于 12月22日 00:17</div>
+    </div>
+
+    <div class="page hidden" id="page-timeline">
+      <div class="header"><div><h2>限免游戏时间线</h2><div class="sub">安装即有的历史档案 + 已领取记录</div></div></div>
+      <div class="stats" id="stats"></div>
+      <div class="builtin-note" id="builtin-note"></div>
+      <div class="filters" id="filters"></div>
+      <div class="legend">实心圆点＝已领取，空心＝未记录；绿＝已领取　灰＝已过期　橙＝可领取　蓝＝即将开始。紫框「历史限免」来自公开历史清单，绿框「本机记录」为本 App 抓取。</div>
+      <div id="timeline-list"></div>
+      <div class="tlfoot">历史限免来自公开社区赠送日期清单，窗口时长按档期推算；Epic 官方不提供历史清单，该部分为参考信息，不代表官方精确窗口，也不代表你已领取。</div>
+    </div>
+
+    <div class="page hidden" id="page-reminder">
+      <div class="header"><div><h2>提醒设置</h2><div class="sub">选择提醒方式、内容、频率，保存后立即生效</div></div></div>
+      <div class="set-title">提醒方式<span>决定提醒出现在哪里</span></div>
+      <div id="opt-channel"></div>
+      <div class="set-title">提醒频率<span id="freq-hint"></span></div>
+      <div id="opt-frequency"></div>
+      <div class="set-title">提醒内容<span>多选，决定通知文案里显示什么</span></div>
+      <div id="opt-content"></div>
+      <div class="set-title">到期提前量<span>限免截止前多久追加一次提醒</span></div>
+      <div class="leads" id="leads"></div>
+      <div class="set-title">文案预览<span>按当前设置与当前档期生成</span></div>
+      <div class="preview-card" id="preview-card"></div>
+      <button class="save-btn" onclick="saveApply()">保存并应用</button>
+      <div class="applied" id="applied"></div>
+      <div class="clear-link" onclick="clearAll()">清空全部日历提醒</div>
+      <div class="setfoot">系统提醒通过系统日历事件触发：保存时需允许日历权限，关闭 App 后仍会按设定时间提醒，可在系统日历中查看或删除。周期提醒使用保存时的当期文案，轮换后请以 App 内实时信息为准；应用内提示条只在打开 App 时显示。</div>
+    </div>
+
+    <div class="page hidden" id="page-about">
+      <div class="header"><div><h2>关于与隐私</h2></div></div>
+      <div class="about-logo"><img src="preview_assets/app_logo.png" alt="E宝限免助手 Logo" onerror="imgFail(this)"><div><div class="n1">E宝限免助手</div><div class="n2">E宝 <b style="color:#0f9c74">限免</b> 助手</div><div class="n3">v1.1.0 · 掌机雷达 + FREE 环绕：发现限时免费游戏</div></div></div>
+      <div class="about-banner"><span class="mark">⚑</span><div><div class="b1">提醒在「提醒」栏目里配置</div><div class="b2">可自选提醒方式、提醒内容、频率与到期提前量，并实时预览通知文案</div></div></div>
+      <div class="about-sec"><h3>领取时限与轮换</h3><p>常规周免每周四 16:00 UTC（北京时间周五 00:00）轮换，领取窗口约 7 天；节日档（如 12 月的 15 天免费）改为每日 00:00 轮换，每款仅 24 小时可领，错过不补。App 按窗口时长自动分档，24 小时内的当日限免会置顶并显示实时倒计时。</p></div>
+      <div class="about-sec"><h3>历史免费档案</h3><p>Epic 公开接口不提供历史免费清单。因此 App 内置了一份公开社区维护的历史赠送日期档案（2018 年至今，按档期推算窗口时长），首次启动即导入，安装后立刻能看到历史时间线；此后每次打开发现页还会追加真实促销窗口。时间线里标「历史限免」的条目来自历史清单，标「本机记录」的来自本 App 抓取，两者与已领取状态分别用节点、标签、底色区分。</p></div>
+      <div class="about-sec"><h3>这个 App 做什么 / 不做什么</h3><p>发现免费游戏、按时提醒、记录「我已领取」。不保存账号密码、不自动登录、不自动下单、不使用非公开领取接口，也不破解验证码。</p></div>
+      <div class="about-sec"><h3>数据来源与准确性</h3><p>实时列表来自 Epic 公开促销接口；安装前的历史时间线来自公开社区赠送日期清单（josephmate/EpicFreeGamesList，与 NerdZap 交叉核对），窗口时长按档期推算，属参考信息而非官方精确窗口。领取时间线是本地手动记录，并非 Epic 官方回执。该社区仓库未提供 LICENSE 文件，内置数据仅使用游戏名与赠送日期这类事实性信息；商用上架前建议自行核实授权。</p></div>
+      <div class="about-sec"><h3>封面与居中裁剪</h3><p>封面取 Epic 官方横版主视觉。App 内所有卡片封面（发现页各档期卡片、时间线各状态卡片）统一由 CoverImage 组件渲染，尺寸规范也集中在该组件：保持宽高比缩放填满卡片，再从中心等量裁掉溢出部分，让游戏主体始终留在画面中央；同时裁剪到圆角范围并保留深色占位，官方图加载失败时不会出现破图或白块。历史限免没有官方封面，由组件统一显示游戏名标题占位。</p></div>
+      <div class="about-sec"><h3>Logo 与 FREE 字标</h3><p>Logo 以最初的雷达设计稿为基础：渐隐扫描扇形、三道同心环、十字准线、四方位刻度与青绿/橙信号点，深色渐变底。中心放置掌上游戏机——青绿细线描边的圆角机身、深蓝屏幕与扫描线、左侧 D-pad、橙/白双按钮、底部 Start/Select，与雷达同一套细线语言，一眼可辨是游戏机。FREE 改为徽章式环形铭文，沿雷达最外侧环绕：五组 FREE 等距排布（在初版四组环绕的基础上增加一组，样式规则完全一致），字体高度为圆环距离的一半，字本身离最外环也是一半，下半圈逆序翻转保证正读，青绿低对比细体，配组间分隔点与内外两道徽章细线，低调地包住雷达而不抢中心。字标与图形均为自绘，未使用 Epic Games 商标或官方素材。</p></div>
+      <div class="about-sec"><h3>Logo 出现位置与适配</h3><p>Logo 会出现在桌面与应用抽屉图标、最近任务与设置应用列表、通知栏小图标、本 App 关于页、启动页与服务卡片、应用市场与分享素材，以及浏览器预览。分层图标由系统按设备遮罩自动裁成圆角方形或圆形；通知栏已提供 128×128 纯白镂空小图标，由系统按主题着色；启动窗口改为深色背景 #0E1118 加透明底 256×256 启动图标；关于页字标、预览与演示页、96/64/48/32px 多尺寸也均已适配。仍待补齐或验证：服务卡片与应用市场宣传截图、平板/折叠屏等逐设备实机效果，以及真机桌面与通知栏的实际着色（已完成华为账号自动签名与真机安装验证）；详见 README 与 logo_scenarios.png 场景适配板。</p></div>
+      <div class="about-sec"><h3>隐私</h3><p>所有领取记录与提醒偏好仅保存在本机数据库中，不上传云端，不收集任何个人信息。卸载应用即删除全部本地数据。</p></div>
+      <div class="about-foot">E宝限免助手 v1.1.0<br>非 Epic Games 官方产品，与 Epic Games 无关联。</div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab active" data-tab="discover" onclick="switchTab('discover')"><div class="glyph">⌕</div><span>发现</span></div>
+      <div class="tab" data-tab="timeline" onclick="switchTab('timeline')"><div class="glyph">◷</div><span>时间线</span></div>
+      <div class="tab" data-tab="reminder" onclick="switchTab('reminder')"><div class="glyph">⚑</div><span>提醒</span></div>
+      <div class="tab" data-tab="about" onclick="switchTab('about')"><div class="glyph">ⓘ</div><span>关于</span></div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+const DEMO_END = new Date('2026-12-23T00:00:00+08:00').getTime();
+// 封面改回 Epic 官方横版图（OfferImageWide / DieselGameBoxWide）并裁剪：本地缓存由官方封面裁出横版主体，
+// 卡片用 object-fit:cover + object-position:50% 50% 居中裁剪填满（素材按卡片 2.387:1 比例居中取景，主体落在画面中央）；
+// 本地 -> 官方 CDN -> 渐变占位三级回退，绝不显示破图。
+const IMG = {
+  demonicWide: { local:'preview_assets/demonic_wide.jpg', remote:'https://cdn1.epicgames.com/spt-assets/deab0f327953498eadab2da419bd91f6/demonic-mahjong-j76ge.png' },
+  mysteryWide: { local:'preview_assets/mystery_wide.jpg', remote:'https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-1200x1600_1200x1600-a148525911534c89b68b79a95df09121' }
+};
+const dailyGames = [
+  { id:'d1', title:'Demonic Mahjong', art:'linear-gradient(135deg,#5b2a3a,#a34b62)', img: IMG.demonicWide, tag:'今日限免', cls:'daily', deadline:'领取截止 12月23日 00:00', limited:true, end:DEMO_END }
+];
+const weeklyGames = [];
+const soonGames = [
+  { id:'s1', title:'Mystery Game 7', art:'linear-gradient(135deg,#2b3a67,#6a4c93)', img: IMG.mysteryWide, tag:'即将免费', cls:'soon', deadline:'12月23日 00:00 开始', window:'24 小时限时 · 12月24日 00:00 截止', tip:'开始前无法领取，到点后会自动移入可领取列表' }
+];
+const STATUS = {
+  claimed:   { label:'已领取',        color:'#1ED760', bg:'#173A2A', card:'#151B23' },
+  missed:    { label:'已过期 · 未记录', color:'#7E8B9B', bg:'#273140', card:'#11161D' },
+  available: { label:'可领取 · 未记录', color:'#FFB347', bg:'#3A2C1A', card:'#151B23' },
+  upcoming:  { label:'即将开始',      color:'#66B2FF', bg:'#1A2B3E', card:'#151B23' }
+};
+const ORIGIN = {
+  builtin:  { label:'历史限免', cls:'builtin' },
+  observed: { label:'本机记录', cls:'observed' },
+  manual:   { label:'手动记录', cls:'manual' }
+};
+// 演示：历史限免（来自公开历史清单，安装前即有）+ 本机记录（App 运行时抓取）
+let timeline = [
+  { id:'t0', title:'Mystery Game 7', status:'upcoming', origin:'observed', art:'linear-gradient(135deg,#2b3a67,#6a4c93)', img: IMG.mysteryWide, win:'领取窗口 12月23日 00:00 → 12月24日 00:00 · 24 小时限时', detail:'尚未开始，到点后可在发现页查看', day:'12月23日', limited:true },
+  { id:'t1', title:'Demonic Mahjong', status:'available', origin:'observed', art:'linear-gradient(135deg,#5b2a3a,#a34b62)', img: IMG.demonicWide, win:'领取窗口 12月22日 00:00 → 12月23日 00:00 · 24 小时限时', detail:'仍在领取窗口内，去发现页领取后可记录', day:'12月22日', limited:true },
+  { id:'t2', title:'Graveyard Keeper', status:'claimed', origin:'builtin', art:'linear-gradient(135deg,#26343e,#4b6c7a)', win:'档案日期 12月20日 00:00 → 12月21日 00:00 · 24 小时限时（按档期推算）', detail:'记录于 12月20日 09:12 · 本地手动确认', day:'12月20日', limited:true },
+  { id:'t3', title:'1000xRESIST', status:'missed', origin:'builtin', art:'linear-gradient(135deg,#4a2a6b,#9b5bb0)', win:'档案日期 12月19日 00:00 → 12月20日 00:00 · 24 小时限时（按档期推算）', detail:'当时免费已结束，未记录领取；若当时领过可补记', day:'12月19日', limited:true },
+  { id:'t4', title:'PlateUp!', status:'missed', origin:'builtin', art:'linear-gradient(135deg,#1d4a52,#3f8c8a)', win:'档案日期 12月18日 00:00 → 12月19日 00:00 · 24 小时限时（按档期推算）', detail:'当时免费已结束，未记录领取；若当时领过可补记', day:'12月18日', limited:true },
+  { id:'t5', title:'My Time at Sandrock', status:'missed', origin:'builtin', art:'linear-gradient(135deg,#7a4b1e,#c08a3e)', win:'档案日期 12月17日 00:00 → 12月18日 00:00 · 24 小时限时（按档期推算）', detail:'当时免费已结束，未记录领取；若当时领过可补记', day:'12月17日', limited:true },
+  { id:'t6', title:'Horn', status:'missed', origin:'builtin', art:'linear-gradient(135deg,#3b2d5a,#7a5fa8)', win:'档案日期 12月11日 00:00 → 12月18日 00:00 · 7 天窗口（按档期推算）', detail:'当时免费已结束，未记录领取；若当时领过可补记', day:'12月11日' },
+  { id:'t7', title:'Strange Antiquities', status:'missed', origin:'builtin', art:'linear-gradient(135deg,#442b2b,#8b5a52)', win:'档案日期 12月3日 00:00 → 12月10日 00:00 · 7 天窗口（按档期推算）', detail:'当时免费已结束，未记录领取；若当时领过可补记', day:'12月3日' }
+];
+let claimed = new Set(['d1']);
+let foldOpen = false;
+let tlFilter = 'all';
+let settings = { enabled:true, channel:'both', frequency:'auto', leadHours:2, includeTitle:true, includeDeadline:true, includeRemaining:true, includeLinkHint:true };
+const CHANNELS = [
+  { key:'notification', label:'系统日历提醒', desc:'由系统日历到点弹出提醒，需授权日历权限' },
+  { key:'inapp', label:'应用内提示条', desc:'打开 App 时在发现页顶部提示，不创建日程' },
+  { key:'both', label:'两者都要', desc:'系统日历提醒 + 应用内提示条' }
+];
+const FREQS = [
+  { key:'auto', label:'跟随档期', desc:'每日限免档期每天提醒，常规周免每周五提醒' },
+  { key:'daily', label:'每天一次', desc:'每天 00:05 提醒' },
+  { key:'weekly', label:'每周五', desc:'每周五 00:05 提醒' },
+  { key:'expiry', label:'仅到期前', desc:'不发周期提醒，只在限免截止前提醒' },
+  { key:'off', label:'关闭提醒', desc:'不注册任何系统提醒' }
+];
+const CONTENTS = [
+  { key:'includeTitle', label:'游戏名称', desc:'带入当期免费游戏名' },
+  { key:'includeDeadline', label:'领取截止时间', desc:'显示精确到时分的截止时刻' },
+  { key:'includeRemaining', label:'剩余时长', desc:'显示还剩多少小时/天' },
+  { key:'includeLinkHint', label:'领取入口提示', desc:'提示前往官方页面领取' }
+];
+const LEADS = [1,2,6,12];
+function countdownText(end) {
+  const left = end - Date.now();
+  if (left <= 0) return '已结束';
+  const mins = Math.floor(left / 60000), h = Math.floor(mins / 60), m = mins % 60;
+  if (h >= 24) return `剩 ${Math.floor(h/24)} 天 ${h%24} 小时`;
+  if (h >= 1) return `剩 ${h} 小时 ${m} 分`;
+  return `仅剩 ${m} 分`;
+}
+// 图片三级回退：本地裁剪缓存 -> 官方 CDN -> 隐藏图片露出底层渐变占位，避免破图图标 / 半张残图
+function imgOk(el) {
+  if (!el.naturalWidth || !el.naturalHeight) imgFail(el);
+}
+function imgFail(el) {
+  const remote = el.getAttribute('data-remote');
+  if (remote) {
+    el.setAttribute('data-remote', '');
+    el.src = remote;
+    return;
+  }
+  el.style.display = 'none';
+}
+function cardHtml(g) {
+  const done = claimed.has(g.id);
+  const endTxt = g.end ? `${countdownText(g.end)} · 24 小时限时` : (g.window || '');
+  const coverHtml = `<div class="art" style="background:${g.art}">${g.title}</div>` +
+    (g.img ? `<img class="cover-img" src="${g.img.local}" alt="${g.title}" data-remote="${g.img.remote}" onload="imgOk(this)" onerror="imgFail(this)">` : '');
+  return `<div class="card ${g.limited?'limited':''}"><div class="cover">${coverHtml}<span class="tag ${g.cls||'daily'}">${g.tag}</span></div>
+    <div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${g.deadline}</div>
+      <div class="card-window ${g.limited?'hot':''}">${endTxt}</div>
+      ${g.tip?`<div class="card-tip">${g.tip}</div>`:''}
+      <div class="card-actions"><button class="btn primary" onclick="goOfficial()">前往官方页面领取</button>
+      <button class="btn ${done?'done':'secondary'}" ${done?'disabled':''} onclick="markClaimed('${g.id}','${g.title}','${g.art}')">${done?'已记录':'我已领取'}</button></div>
+    </div></div>`;
+}
+function renderFree() {
+  document.getElementById('daily-list').innerHTML = dailyGames.map(cardHtml).join('');
+  document.getElementById('free-list').innerHTML = weeklyGames.length ? weeklyGames.map(cardHtml).join('') : '<div style="font-size:13px;color:#7E8B9B;margin:0 16px 16px">当前没有常规周免游戏</div>';
+}
+function renderSoon() {
+  document.getElementById('soon-list').innerHTML = foldOpen ? soonGames.map(cardHtml).join('') : '';
+  document.getElementById('fold-arrow').textContent = foldOpen ? '▴' : '▾';
+  document.getElementById('soon-count').textContent = soonGames.length;
+}
+function renderTimeline() {
+  const counts = { claimed:0, missed:0, available:0, upcoming:0 };
+  timeline.forEach(t => counts[t.status]++);
+  const builtin = timeline.filter(t => t.origin === 'builtin').length;
+  document.getElementById('stats').innerHTML =
+    `<span class="chip" style="color:#1ED760;background:#173A2A">已领取 ${counts.claimed}</span>` +
+    `<span class="chip" style="color:#B6C0CC;background:#273140">已过期 ${counts.missed}</span>` +
+    `<span class="chip" style="color:#FFB347;background:#3A2C1A">可领取 ${counts.available}</span>` +
+    `<span class="chip" style="color:#66B2FF;background:#1A2B3E">即将开始 ${counts.upcoming}</span>`;
+  document.getElementById('builtin-note').textContent = `共 ${timeline.length} 条，其中历史限免 ${builtin} 条（安装前即有）`;
+  const f = [['all','全部'],['claimed','仅已领取'],['builtin','历史限免'],['observed','本机记录']];
+  document.getElementById('filters').innerHTML = f.map(x => `<span class="fchip ${tlFilter===x[0]?'on':''}" onclick="setFilter('${x[0]}')">${x[1]}</span>`).join('');
+  const list = timeline.filter(t => tlFilter === 'all' ? true : (tlFilter === 'claimed' ? t.status === 'claimed' : (tlFilter === 'builtin' ? t.origin === 'builtin' : t.origin !== 'builtin')));
+  let html = '', lastDay = '';
+  list.forEach(t => {
+    const s = STATUS[t.status], o = ORIGIN[t.origin];
+    if (t.day !== lastDay) { html += `<div class="day">2026年${t.day}</div>`; lastDay = t.day; }
+    html += `<div class="tlrow"><div class="dot" style="border-color:${s.color};background:${t.status==='claimed'?s.color:'#0B0E13'}"></div>
+      <div class="tlcard" style="border-color:${s.color};background:${s.card}">
+        <div class="tlhead"><div class="tlname" style="color:${t.status==='missed'?'#B6C0CC':'#FFFFFF'}">${t.title}</div>
+          <span class="tlstatus" style="color:${s.color};background:${s.bg}">${s.label}</span></div>
+        <div class="origins"><span class="otag ${o.cls}">${o.label}</span>${t.limited?'<span class="limited-mark">24h 限时</span>':''}</div>
+        <div class="tlimg" style="background:${t.art};opacity:${t.status==='claimed'?1:0.55}">${t.img?`<img src="${t.img.local}" alt="${t.title}" data-remote="${t.img.remote}" onload="imgOk(this)" onerror="imgFail(this)">`:''}</div>
+        <div class="tlwin">${t.win}</div><div class="tldetail">${t.detail}</div>
+        <div class="tlact">${t.status!=='claimed'?`<button onclick="restore('${t.id}')">补记为已领取</button>`:''}
+          ${t.status==='claimed'?`<span class="tldel" onclick="removeRecord('${t.id}')">✕</span>`:''}</div>
+      </div></div>`;
+  });
+  document.getElementById('timeline-list').innerHTML = html || '<div style="font-size:13px;color:#7E8B9B;text-align:center;margin-top:100px">没有符合条件的条目</div>';
+}
+function setFilter(k) { tlFilter = k; renderTimeline(); }
+function optionHtml(o, group, cur) {
+  return `<div class="opt ${cur===o.key?'sel':''}" onclick="pick('${group}','${o.key}')">
+    <div style="flex:1"><div class="o1">${o.label}</div><div class="o2">${o.desc}</div></div>
+    <div class="radio">${cur===o.key?'●':'○'}</div></div>`;
+}
+function previewText() {
+  const title = 'Epic 今日限免已更新';
+  const parts = [];
+  if (settings.includeTitle) parts.push('《Demonic Mahjong》');
+  if (settings.includeDeadline) parts.push('领取截止 12月23日 00:00');
+  if (settings.includeRemaining) parts.push(`剩约 ${Math.max(1,Math.round((DEMO_END-Date.now())/3600000))} 小时`);
+  if (settings.includeLinkHint) parts.push('打开 App 前往官方页面领取');
+  if (parts.length === 0) parts.push('有免费游戏更新，打开 App 查看');
+  const note = (settings.frequency === 'weekly' || settings.frequency === 'daily') ? '周期提醒使用保存时的当期文案；轮换后以 App 内实时信息为准' : '按当前档期生成，每次保存时更新';
+  return { title, content: parts.join(' · '), note };
+}
+function renderSettings() {
+  document.getElementById('opt-channel').innerHTML = CHANNELS.map(o => optionHtml(o,'channel',settings.channel)).join('');
+  document.getElementById('opt-frequency').innerHTML = FREQS.map(o => optionHtml(o,'frequency',settings.frequency)).join('');
+  document.getElementById('freq-hint').textContent = '当前检测到每日限免档期（每款仅 24 小时）';
+  document.getElementById('opt-content').innerHTML = CONTENTS.map(o =>
+    `<div class="trow"><div style="flex:1"><div class="o1">${o.label}</div><div class="o2">${o.desc}</div></div>
+      <div class="switch ${settings[o.key]?'on':''}" onclick="toggleContent('${o.key}')"><i></i></div></div>`).join('');
+  document.getElementById('leads').innerHTML = LEADS.map(h => `<span class="lchip ${settings.leadHours===h?'on':''}" onclick="pick('lead','${h}')">提前 ${h} 小时</span>`).join('');
+  const p = previewText();
+  document.getElementById('preview-card').innerHTML = `<div class="p1">${p.title}</div><div class="p2">${p.content}</div><div class="p3">${p.note}</div>`;
+  document.getElementById('inapp-hint').style.display = (settings.enabled && (settings.channel === 'inapp' || settings.channel === 'both')) ? 'flex' : 'none';
+}
+function pick(group, key) {
+  if (group === 'channel') settings.channel = key;
+  if (group === 'frequency') { settings.frequency = key; settings.enabled = key !== 'off'; }
+  if (group === 'lead') settings.leadHours = Number(key);
+  renderSettings();
+}
+function toggleContent(key) { settings[key] = !settings[key]; renderSettings(); }
+function saveApply() {
+  const n = (!settings.enabled || settings.frequency === 'off' || settings.channel === 'inapp') ? 0 : (settings.leadHours > 0 ? 2 : 1);
+  document.getElementById('applied').textContent = n === 0 ? '已保存：当前设置不注册系统提醒（应用内提示条仍会在发现页显示）' : `已保存并注册 ${n} 条系统提醒`;
+  toast(n === 0 ? '设置已保存' : `已注册 ${n} 条提醒`);
+}
+function clearAll() {
+  settings.frequency = 'off'; settings.enabled = false;
+  document.getElementById('applied').textContent = '已清空全部日历提醒';
+  renderSettings(); toast('已清空提醒');
+}
+function switchTab(name) { document.querySelectorAll('.page').forEach(p => p.classList.add('hidden')); document.getElementById('page-' + name).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name)); }
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
+// 真机侧对应 ReminderUtil.publishTest()：发布带单色小图标的测试通知；浏览器演示只做提示。
+function goOfficial() { toast('将打开 store.epicgames.com 官方页面'); }
+function hideHint() { document.getElementById('inapp-hint').style.display = 'none'; }
+function markClaimed(id, title, art) {
+  claimed.add(id);
+  const t = timeline.find(x => x.title === title);
+  if (t) { t.status = 'claimed'; t.detail = '记录于 刚刚 · 本地手动确认'; }
+  renderFree(); renderTimeline(); toast('已记录到时间线（演示）');
+}
+function restore(id) { const t = timeline.find(x => x.id === id); if (t) { t.status = 'claimed'; t.detail = '记录于 刚刚 · 本地手动确认'; } renderTimeline(); toast('已补记为已领取（演示）'); }
+function removeRecord(id) { const t = timeline.find(x => x.id === id); if (t) { t.status = 'missed'; t.detail = '当时免费已结束，未记录领取；若当时领过可补记'; } renderTimeline(); toast('记录已删除（演示）'); }
+function toggleFold() { foldOpen = !foldOpen; renderSoon(); }
+function refresh() { toast('正在刷新公开促销数据（演示）'); }
+renderFree(); renderSoon(); renderTimeline(); renderSettings();
+setInterval(() => { const el = document.querySelector('#daily-list .card-window'); if (el) el.textContent = `${countdownText(DEMO_END)} · 24 小时限时`; }, 30000);
+</script>
+</body>
+</html>
