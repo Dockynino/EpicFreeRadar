@@ -53,7 +53,7 @@ HarmonyOS 规定安装到设备的 HAP 必须验签，签名证书与设备绑�
 
 | 文件 | 说明 |
 | --- | --- |
-| `EpicFreeRadar-unsigned.hap` | 847,695 字节（含系统日历提醒、左右滑动切页与「历史限免」时间线），无签名材料；供轻启 / 小白调试助手 / DevEco 重签安装，**不能直接点击安装** |
+| `EpicFreeRadar-unsigned.hap` | 847,663 字节（含系统日历提醒、左右滑动切页与「历史限免」时间线），无签名材料；供轻启 / 小白调试助手 / DevEco 重签安装，**不能直接点击安装** |
 | `EpicFreeRadar-source.zip` | 51 个文件，已剔除私钥、证书、Profile、构建缓存与本机路径，`signingConfigs` 已清空，含 `INSTALL.txt` |
 | `SHA256SUMS.txt` | 上述两个文件的 SHA-256 |
 

@@ -201,12 +201,10 @@
       <div id="opt-channel"></div>
       <div class="set-title">提醒频率<span id="freq-hint"></span></div>
       <div id="opt-frequency"></div>
-      <div class="set-title">提醒内容<span>多选，决定通知文案里显示什么</span></div>
+      <div class="set-title">提醒内容<span>多选，决定提醒内容里显示什么</span></div>
       <div id="opt-content"></div>
       <div class="set-title">到期提前量<span>限免截止前多久追加一次提醒</span></div>
       <div class="leads" id="leads"></div>
-      <div class="set-title">文案预览<span>按当前设置与当前档期生成</span></div>
-      <div class="preview-card" id="preview-card"></div>
       <button class="save-btn" onclick="saveApply()">保存并应用</button>
       <div class="applied" id="applied"></div>
       <div class="clear-link" onclick="clearAll()">清空全部日历提醒</div>
@@ -215,12 +213,12 @@
 
     <div class="page hidden" id="page-about">
       <div class="header"><div><h2>关于与隐私</h2></div></div>
-      <div class="about-logo"><img src="preview_assets/app_logo.png" alt="E宝限免助手 Logo" onerror="imgFail(this)"><div><div class="n1">E宝限免助手</div><div class="n2">E宝 <b style="color:#0f9c74">限免</b> 助手</div><div class="n3">v1.1.0 · 掌机雷达 + FREE 环绕：发现限时免费游戏</div></div></div>
-      <div class="about-banner"><span class="mark">⚑</span><div><div class="b1">提醒在「提醒」栏目里配置</div><div class="b2">可自选提醒方式、提醒内容、频率与到期提前量，并实时预览通知文案</div></div></div>
+      <div class="about-logo"><img src="preview_assets/app_logo.png" alt="E宝限免助手 Logo" onerror="imgFail(this)"><div><div class="n1">E宝限免助手</div><div class="n3">v1.0.0</div></div></div>
+      <div class="about-banner"><span class="mark">⚑</span><div><div class="b1">提醒在「提醒」栏目里配置</div><div class="b2">可自选系统日历提醒或应用内提示条，由系统日历到点提醒</div></div></div>
       <div class="about-sec"><h3>领取时限与轮换</h3><p>常规周免每周四 16:00 UTC（北京时间周五 00:00）轮换，领取窗口约 7 天；节日档（如 12 月的 15 天免费）改为每日 00:00 轮换，每款仅 24 小时可领，错过不补。App 按窗口时长自动分档，24 小时内的当日限免会置顶并显示实时倒计时。</p></div>
-      <div class="about-sec"><h3>历史免费档案</h3><p>Epic 公开接口不提供历史免费清单。因此 App 内置了一份公开社区维护的历史赠送日期档案（2018 年至今，按档期推算窗口时长），首次启动即导入，安装后立刻能看到历史时间线；此后每次打开发现页还会追加真实促销窗口。时间线里标「历史限免」的条目来自历史清单，标「本机记录」的来自本 App 抓取，两者与已领取状态分别用节点、标签、底色区分。</p></div>
+      <div class="about-sec"><h3>历史限免</h3><p>Epic 公开接口不提供历史限免清单。因此 App 自带一份公开社区维护的历史赠送日期清单（2018 年至今，按档期推算窗口时长），首次启动即导入，安装后立刻能看到历史时间线；此后每次打开发现页还会追加真实促销窗口。时间线里标「历史限免」的条目来自历史清单，标「本机记录」的来自本 App 抓取，两者与已领取状态分别用节点、标签、底色区分。</p></div>
       <div class="about-sec"><h3>这个 App 做什么 / 不做什么</h3><p>发现免费游戏、按时提醒、记录「我已领取」。不保存账号密码、不自动登录、不自动下单、不使用非公开领取接口，也不破解验证码。</p></div>
-      <div class="about-sec"><h3>数据来源与准确性</h3><p>实时列表来自 Epic 公开促销接口；安装前的历史时间线来自公开社区赠送日期清单（josephmate/EpicFreeGamesList，与 NerdZap 交叉核对），窗口时长按档期推算，属参考信息而非官方精确窗口。领取时间线是本地手动记录，并非 Epic 官方回执。该社区仓库未提供 LICENSE 文件，内置数据仅使用游戏名与赠送日期这类事实性信息；商用上架前建议自行核实授权。</p></div>
+      <div class="about-sec"><h3>数据来源与准确性</h3><p>实时列表来自 Epic 公开促销接口；安装前的历史时间线来自公开社区赠送日期清单（josephmate/EpicFreeGamesList，与 NerdZap 交叉核对），窗口时长按档期推算，属参考信息而非官方精确窗口。领取时间线是本地手动记录，并非 Epic 官方回执。该社区仓库未提供 LICENSE 文件，历史限免数据仅使用游戏名与赠送日期这类事实性信息；商用上架前建议自行核实授权。</p></div>
       <div class="about-sec"><h3>封面与居中裁剪</h3><p>封面取 Epic 官方横版主视觉。App 内所有卡片封面（发现页各档期卡片、时间线各状态卡片）统一由 CoverImage 组件渲染，尺寸规范也集中在该组件：保持宽高比缩放填满卡片，再从中心等量裁掉溢出部分，让游戏主体始终留在画面中央；同时裁剪到圆角范围并保留深色占位，官方图加载失败时不会出现破图或白块。历史限免没有官方封面，由组件统一显示游戏名标题占位。</p></div>
       <div class="about-sec"><h3>Logo 与 FREE 字标</h3><p>Logo 以最初的雷达设计稿为基础：渐隐扫描扇形、三道同心环、十字准线、四方位刻度与青绿/橙信号点，深色渐变底。中心放置掌上游戏机——青绿细线描边的圆角机身、深蓝屏幕与扫描线、左侧 D-pad、橙/白双按钮、底部 Start/Select，与雷达同一套细线语言，一眼可辨是游戏机。FREE 改为徽章式环形铭文，沿雷达最外侧环绕：五组 FREE 等距排布（在初版四组环绕的基础上增加一组，样式规则完全一致），字体高度为圆环距离的一半，字本身离最外环也是一半，下半圈逆序翻转保证正读，青绿低对比细体，配组间分隔点与内外两道徽章细线，低调地包住雷达而不抢中心。字标与图形均为自绘，未使用 Epic Games 商标或官方素材。</p></div>
       <div class="about-sec"><h3>Logo 出现位置与适配</h3><p>Logo 会出现在桌面与应用抽屉图标、最近任务与设置应用列表、通知栏小图标、本 App 关于页、启动页与服务卡片、应用市场与分享素材，以及浏览器预览。分层图标由系统按设备遮罩自动裁成圆角方形或圆形；通知栏已提供 128×128 纯白镂空小图标，由系统按主题着色；启动窗口改为深色背景 #0E1118 加透明底 256×256 启动图标；关于页字标、预览与演示页、96/64/48/32px 多尺寸也均已适配。仍待补齐或验证：服务卡片与应用市场宣传截图、平板/折叠屏等逐设备实机效果，以及真机桌面与通知栏的实际着色（已完成华为账号自动签名与真机安装验证）；详见 README 与 logo_scenarios.png 场景适配板。</p></div>
@@ -397,8 +395,6 @@ function renderSettings() {
     `<div class="trow"><div style="flex:1"><div class="o1">${o.label}</div><div class="o2">${o.desc}</div></div>
       <div class="switch ${settings[o.key]?'on':''}" onclick="toggleContent('${o.key}')"><i></i></div></div>`).join('');
   document.getElementById('leads').innerHTML = LEADS.map(h => `<span class="lchip ${settings.leadHours===h?'on':''}" onclick="pick('lead','${h}')">提前 ${h} 小时</span>`).join('');
-  const p = previewText();
-  document.getElementById('preview-card').innerHTML = `<div class="p1">${p.title}</div><div class="p2">${p.content}</div><div class="p3">${p.note}</div>`;
   document.getElementById('inapp-hint').style.display = (settings.enabled && (settings.channel === 'inapp' || settings.channel === 'both')) ? 'flex' : 'none';
 }
 function pick(group, key) {
@@ -420,7 +416,6 @@ function clearAll() {
 }
 function switchTab(name) { document.querySelectorAll('.page').forEach(p => p.classList.add('hidden')); document.getElementById('page-' + name).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name)); }
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
-// 真机侧对应 ReminderUtil.publishTest()：发布带单色小图标的测试通知；浏览器演示只做提示。
 function goOfficial() { toast('将打开 store.epicgames.com 官方页面'); }
 function hideHint() { document.getElementById('inapp-hint').style.display = 'none'; }
 function markClaimed(id, title, art) {

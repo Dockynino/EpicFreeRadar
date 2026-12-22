@@ -1,4 +1,4 @@
-// 提醒栏目：用户自定义提醒方式、提醒内容、频率、到期提前量，并实时预览通知文案。
+// 提醒栏目：用户自定义系统日历提醒或应用内提示条、提醒内容、频率与到期提前量。
 import { EpicApi } from '../common/EpicApi';
 import { ReminderUtil, ReminderPreview, ReminderPublishError } from '../common/ReminderUtil';
 import { Store } from '../common/Store';
@@ -330,7 +330,7 @@ export struct ReminderPage {
             this.optionRow(o, 'frequency')
           }, (o: Option) => o.key + '_' + this.settings.frequency)
 
-          this.groupTitle('提醒内容', '多选，决定通知文案里显示什么')
+          this.groupTitle('提醒内容', '多选，决定提醒内容里显示什么')
           this.toggleRow('游戏名称', '带入当期免费游戏名', 'title', this.settings.includeTitle)
           this.toggleRow('领取截止时间', '显示精确到时分的截止时刻', 'deadline', this.settings.includeDeadline)
           this.toggleRow('剩余时长', '显示还剩多少小时/天', 'remaining', this.settings.includeRemaining)
