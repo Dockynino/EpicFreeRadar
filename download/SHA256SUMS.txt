@@ -1,2 +1,2 @@
 92f9a1a2cf6244fef854fa55df5fbb6de8251afc8cd6233f6f09814689cfe8a2  EpicFreeRadar-unsigned.hap
-a7b284e11c688ebaf3c98348fafd9c1979716d1911a55e3d47b04e762ec60a89  EpicFreeRadar-source.zip
+36ac9e588afb28fc77fcbe4173266afc26fcfa64abbfcd75b13bc6319e743fea  EpicFreeRadar-source.zip
